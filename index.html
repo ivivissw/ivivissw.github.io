@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>@ivivissw · Instagram</title>
+
+  <!-- Open Graph (카카오톡 등 링크 미리보기) -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="Instagram" />
+  <meta property="og:title" content="@ivivissw · Instagram" />
+  <meta property="og:description" content="인스타그램 앱으로 프로필 열기" />
+  <meta property="og:url" content="https://ivivissw.github.io/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="@ivivissw · Instagram" />
+  <meta name="twitter:description" content="인스타그램 앱으로 프로필 열기" />
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --card: #f7f7f8;
+      --text: #111113;
+      --muted: #666670;
+      --border: rgba(0, 0, 0, 0.08);
+      --accent: linear-gradient(135deg, #f58529 0%, #dd2a7b 45%, #8134af 78%, #515bd4 100%);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0b0d;
+        --card: #16161a;
+        --text: #f4f4f6;
+        --muted: #a1a1aa;
+        --border: rgba(255, 255, 255, 0.1);
+      }
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100svh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      width: min(92vw, 380px);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 24px 28px;
+      text-align: center;
+    }
+    .badge {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 18px;
+      border-radius: 20px;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 30px;
+      letter-spacing: -0.02em;
+    }
+    .handle {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .desc {
+      margin: 0 0 24px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .btn-sub {
+      display: block;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge" aria-hidden="true">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+      </svg>
+    </div>
+    <h1 class="handle">@ivivissw</h1>
+    <p class="desc" id="status">인스타그램 앱으로 연결하는 중…</p>
+    <a class="btn" id="openAppBtn" href="https://www.instagram.com/ivivissw/">인스타그램 앱으로 열기</a>
+    <a class="btn-sub" href="https://www.instagram.com/ivivissw/">웹 브라우저에서 보기</a>
+  </main>
+
+  <script>
+    (function () {
+      var username = "ivivissw";
+      var webUrl = "https://www.instagram.com/" + username + "/";
+      var iosUrl = "instagram://user?username=" + encodeURIComponent(username);
+      var androidIntent =
+        "intent://instagram.com/_u/" +
+        encodeURIComponent(username) +
+        "/#Intent;package=com.instagram.android;scheme=https;S.browser_fallback_url=" +
+        encodeURIComponent(webUrl) +
+        ";end";
+
+      var ua = navigator.userAgent || "";
+      var isAndroid = /Android/i.test(ua);
+      var isIOS =
+        /iPhone|iPad|iPod/i.test(ua) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var isKakao = /KAKAOTALK/i.test(ua);
+
+      var btn = document.getElementById("openAppBtn");
+      var status = document.getElementById("status");
+
+      if (isAndroid) {
+        btn.href = androidIntent;
+        window.location.replace(androidIntent);
+        setTimeout(function () {
+          status.textContent = "자동으로 열리지 않으면 아래 버튼을 눌러 주세요.";
+        }, 1200);
+      } else if (isIOS) {
+        btn.href = iosUrl;
+        window.location.href = iosUrl;
+        setTimeout(function () {
+          if (isKakao) {
+            status.textContent = "카톡 화면에서는 아래 버튼을 한 번 눌러 주세요.";
+          } else {
+            status.textContent = "앱이 열리지 않으면 아래 버튼을 눌러 주세요.";
+          }
+        }, 1100);
+      } else {
+        window.location.replace(webUrl);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -4,22 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
-  <title>@ivivissw · Instagram</title>
+  <title>@ivivissw</title>
 
   <!-- Open Graph (카카오톡 등 링크 미리보기) -->
   <meta property="og:type" content="profile" />
   <meta property="og:site_name" content="Instagram" />
-  <meta property="og:title" content="@ivivissw · Instagram" />
-  <meta property="og:description" content="인스타그램 앱으로 프로필 열기" />
+  <meta property="og:title" content="@ivivissw" />
+  <meta property="og:description" content="Instagram" />
   <meta property="og:url" content="https://ivivissw.github.io/" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="@ivivissw · Instagram" />
-  <meta name="twitter:description" content="인스타그램 앱으로 프로필 열기" />
+  <meta property="og:image" content="https://ivivissw.github.io/og.jpg?v=2" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="@ivivissw" />
+  <meta name="twitter:description" content="Instagram" />
+  <meta name="twitter:image" content="https://ivivissw.github.io/og.jpg?v=2" />
 
   <style>
     :root {
       --bg: #ffffff;
       --card: #f7f7f8;
+      --ring-gap: #f7f7f8;
       --text: #111113;
       --muted: #666670;
       --subtle: #8a8a96;
@@ -30,6 +35,7 @@
       :root {
         --bg: #0b0b0d;
         --card: #16161a;
+        --ring-gap: #16161a;
         --text: #f4f4f6;
         --muted: #a1a1aa;
         --subtle: #7e7e8a;
@@ -56,19 +62,33 @@
       padding: 36px 24px 24px;
       text-align: center;
     }
-    .badge {
-      width: 68px;
-      height: 68px;
+    .avatar-ring {
+      width: 96px;
+      height: 96px;
       margin: 0 auto 18px;
-      border-radius: 20px;
+      padding: 3px;
+      border-radius: 50%;
       background: var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
-      font-weight: 700;
-      font-size: 30px;
-      letter-spacing: -0.02em;
+    }
+    .avatar-wrap {
+      width: 100%;
+      height: 100%;
+      padding: 3px;
+      border-radius: 50%;
+      background: var(--ring-gap);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
     }
     .handle {
       margin: 0 0 6px;
@@ -118,15 +138,13 @@
 </head>
 <body>
   <main class="card">
-    <div class="badge" aria-hidden="true">
-      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-      </svg>
+    <div class="avatar-ring">
+      <div class="avatar-wrap">
+        <img class="avatar" src="./avatar.jpg?v=2" alt="@ivivissw" width="84" height="84" />
+      </div>
     </div>
     <h1 class="handle">@ivivissw</h1>
-    <p class="desc" id="status">인스타그램 앱으로 연결하는 중…</p>
+    <p class="desc" id="status">Instagram</p>
     <a class="btn" id="openAppBtn" href="https://www.instagram.com/ivivissw/">인스타그램 앱으로 열기</a>
     <a class="btn-sub" href="https://www.instagram.com/ivivissw/">웹 브라우저에서 보기</a>
     <a class="install-link" id="installBtn" href="https://apps.apple.com/kr/app/instagram/id389801252">앱이 없으신가요? Instagram 설치하기</a>

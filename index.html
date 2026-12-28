@@ -22,6 +22,7 @@
       --card: #f7f7f8;
       --text: #111113;
       --muted: #666670;
+      --subtle: #8a8a96;
       --border: rgba(0, 0, 0, 0.08);
       --accent: linear-gradient(135deg, #f58529 0%, #dd2a7b 45%, #8134af 78%, #515bd4 100%);
     }
@@ -31,6 +32,7 @@
         --card: #16161a;
         --text: #f4f4f6;
         --muted: #a1a1aa;
+        --subtle: #7e7e8a;
         --border: rgba(255, 255, 255, 0.1);
       }
     }
@@ -51,7 +53,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 36px 24px 28px;
+      padding: 36px 24px 24px;
       text-align: center;
     }
     .badge {
@@ -104,6 +106,14 @@
       font-size: 14px;
       font-weight: 600;
     }
+    .install-link {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--subtle);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
   </style>
 </head>
 <body>
@@ -119,6 +129,7 @@
     <p class="desc" id="status">인스타그램 앱으로 연결하는 중…</p>
     <a class="btn" id="openAppBtn" href="https://www.instagram.com/ivivissw/">인스타그램 앱으로 열기</a>
     <a class="btn-sub" href="https://www.instagram.com/ivivissw/">웹 브라우저에서 보기</a>
+    <a class="install-link" id="installBtn" href="https://apps.apple.com/kr/app/instagram/id389801252">앱이 없으신가요? Instagram 설치하기</a>
   </main>
 
   <script>
@@ -126,6 +137,8 @@
       var username = "ivivissw";
       var webUrl = "https://www.instagram.com/" + username + "/";
       var iosUrl = "instagram://user?username=" + encodeURIComponent(username);
+      var appStoreUrl = "https://apps.apple.com/kr/app/instagram/id389801252";
+      var playStoreUrl = "https://play.google.com/store/apps/details?id=com.instagram.android";
       var androidIntent =
         "intent://instagram.com/_u/" +
         encodeURIComponent(username) +
@@ -144,7 +157,12 @@
       var isKakao = /KAKAOTALK/i.test(ua);
 
       var btn = document.getElementById("openAppBtn");
+      var installBtn = document.getElementById("installBtn");
       var status = document.getElementById("status");
+
+      if (installBtn) {
+        installBtn.href = isAndroid ? playStoreUrl : appStoreUrl;
+      }
 
       if (isPreview) {
         // 미리보기 모드: 자동 이동 비활성화
